@@ -1,0 +1,91 @@
+# Copyright (C) 2021 VietQR Team
+# This file is distributed under the GNU General Public License v3.0.
+msgid ""
+msgstr ""
+"Project-Id-Version: VietQR 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vietqr-woo\n"
+"Last-Translator: \n"
+"Language-Team: Tiếng Việt\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2021-06-16T08:29:47+00:00\n"
+"PO-Revision-Date: 2021-06-18 06:29+0000\n"
+"X-Generator: Loco https://localise.biz/\n"
+"X-Domain: vietqr\n"
+"Language: vi\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Loco-Version: 2.5.2; wp-5.5.3"
+
+#: classes/class-wc-gateway-vietqr.php:196
+msgid "Account name"
+msgstr "Tên tài khoản"
+
+#: classes/class-wc-gateway-vietqr.php:204
+#: classes/class-wc-gateway-vietqr.php:381
+msgid "Account number"
+msgstr "Số tài khoản"
+
+#: classes/class-wc-gateway-vietqr.php:401
+msgid "Amount"
+msgstr "Số tiền"
+
+#: classes/class-wc-gateway-vietqr.php:389
+#| msgid "Bank"
+msgid "Bank"
+msgstr "Ngân hàng"
+
+#: classes/class-wc-gateway-vietqr.php:179
+msgid "Bank name"
+msgstr "Ngân Hàng"
+
+#. Author of the plugin
+msgid "Casso Team"
+msgstr "Casso Team"
+
+msgid "Direct bank transfer (Scan VietQR)"
+msgstr "Chuyển khoản ngân hàng (Quét mã VietQR)"
+
+#: classes/class-wc-gateway-vietqr.php:413
+#: classes/class-wc-gateway-vietqr.php:432
+msgid "Memo"
+msgstr "Nội dung"
+
+#: classes/class-wc-gateway-vietqr.php:431
+msgid ""
+"Please transfer the correct content <b>%s</b> for we can confirm the payment"
+msgstr ""
+"Vui lòng chuyển đúng nội dung <b>%s</b> để chúng tôi có thể xác nhận thanh "
+"toán"
+
+#: classes/class-wc-gateway-vietqr.php:610
+msgid "Prefix"
+msgstr "Tiền tố"
+
+msgid "Prefix used to combine with order code to create money transfer content"
+msgstr ""
+"Tiền tố dùng để kết hợp với mã đơn hàng nhằm tạo ra nội dung chuyển tiền"
+
+#: classes/class-wc-gateway-vietqr.php:118
+#: classes/class-wc-gateway-vietqr.php:366
+msgid "Scan the bank transfer code"
+msgstr "Chuyển khoản ngân hàng (Quét mã QR)"
+
+msgid ""
+"Take payments by scanning QR code with Vietnamese banking App. Supported by "
+"most major banks in Vietnam"
+msgstr ""
+"Thực hiện thanh toán bằng cách quét mã QR bằng App ngân hàng. Hỗ trợ bởi hầu "
+"hết cách ngân hàng lớn Việt Nam"
+
+#: classes/class-wc-gateway-vietqr.php:125
+msgid ""
+"Transfer payments using the banking App to scan the code. Supported by more "
+"than 14 Vietnamese banking apps"
+msgstr ""
+"Chuyển khoản thanh toán bằng cách dùng App ngân hàng quét mã QR (VietQR). "
+"Tiện lợi và miễn phí. Hơn 14 ngân hàng Việt Nam đã hỗ trợ quét mã VietQR."
+
+#. Plugin Name of the plugin
+msgid "VietQR"
+msgstr "VietQR"

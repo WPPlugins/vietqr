@@ -1,0 +1,78 @@
+# Copyright (C) 2021 VietQR Team
+# This file is distributed under the GNU General Public License v3.0.
+msgid ""
+msgstr ""
+"Project-Id-Version: VietQR 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vietqr-woo\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2021-06-17T07:15:06+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.5.0\n"
+"X-Domain: vietqr\n"
+
+#. Plugin Name of the plugin
+msgid "VietQR"
+msgstr ""
+
+#. Author of the plugin
+msgid "Casso Team"
+msgstr ""
+
+#: classes/class-wc-gateway-vietqr.php:118
+#: classes/class-wc-gateway-vietqr.php:366
+msgid "Scan the bank transfer code"
+msgstr ""
+
+#: classes/class-wc-gateway-vietqr.php:125
+msgid "Transfer payments using the banking App to scan the code. Supported by more than 14 Vietnamese banking apps"
+msgstr ""
+
+#: classes/class-wc-gateway-vietqr.php:179
+msgid "Bank name"
+msgstr ""
+
+#: classes/class-wc-gateway-vietqr.php:196
+msgid "Account name"
+msgstr ""
+
+#: classes/class-wc-gateway-vietqr.php:204
+#: classes/class-wc-gateway-vietqr.php:381
+msgid "Account number"
+msgstr ""
+
+#: classes/class-wc-gateway-vietqr.php:389
+msgid "Bank"
+msgstr ""
+
+#: classes/class-wc-gateway-vietqr.php:401
+msgid "Amount"
+msgstr ""
+
+#: classes/class-wc-gateway-vietqr.php:413
+#: classes/class-wc-gateway-vietqr.php:432
+msgid "Memo"
+msgstr ""
+
+#: classes/class-wc-gateway-vietqr.php:431
+msgid "Please transfer the correct content <b>%s</b> for we can confirm the payment"
+msgstr ""
+
+#: classes/class-wc-gateway-vietqr.php:610
+msgid "Prefix"
+msgstr ""
+
+
+msgid "Prefix used to combine with order code to create money transfer content"
+msgstr ""
+
+
+msgid "Direct bank transfer (Scan VietQR)"
+msgstr ""
+
+
+msgid "Take payments by scanning QR code with Vietnamese banking App. Supported by most major banks in Vietnam"
+msgstr ""
