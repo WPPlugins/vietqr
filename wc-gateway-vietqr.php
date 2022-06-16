@@ -3,13 +3,13 @@
 /**
  * Plugin Name: VietQR
  * Plugin URI: https://casso.vn/plugin-vietqr-woocommerce/
- * Description:  Quick bank transfer by generating QR codes that are accepted by 14 Vietnam banking App: Vietcombank, Vietinbank, BIDV, ACB, VPBank, MBank, TPBank, Digimi, MSB ... Developed for WooCommerce.
+ * Description:  Quick bank transfer by generating QR codes that are accepted by 37 Vietnam banking App: Vietcombank, Vietinbank, BIDV, ACB, VPBank, MBank, TPBank, Digimi, MSB ... Developed for WooCommerce.
  * Author: Casso Team
  * Author URI: https://casso.vn
  * Text Domain: vietqr
  * Domain Path: /languages
- * Version: 1.6
- * Tested up to: 5.7.2
+ * Version: 2.1.1
+ * Tested up to: 6.0
  * License: GNU General Public License v3.0
  */
 
@@ -33,7 +33,7 @@ function vietqr_gateway_init()
 //register vietqr gateway 
 add_filter('woocommerce_payment_gateways', 'vietqr_add_gateways');
 add_action('plugins_loaded', 'vietqr_load_plugin_textdomain');
-
+// add_filter( 'auto_update_plugin', '__return_true' );
 function vietqr_add_gateways($gateways)
 {
     $gateways[] = 'WC_Gateway_VietQR';
