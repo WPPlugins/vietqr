@@ -2,9 +2,9 @@
 Contributors: thichvivu, huuhao1999, diepmagik
 Tags: vietqr, viet qr, qrcode, vietcombank, techcombank
 Requires at least: 4.7
-Tested up to: 6.0
-Stable tag: 2.1.1
-Version: 2.1.1
+Tested up to: 7.1
+Stable tag: 3.6.0
+Version: 3.6.0
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -77,6 +77,13 @@ Danh sách các ngân hàng đã hỗ trợ quét mã VietQR trong App:
 4. Giao diện email thông báo cho người dùng đã đặt hàng thành công, quét mã để thanh toán.
 
 == Changelog ==
+
+= 3.6.0 =
+* Kiểm tra tương thích WordPress 7.1 và WooCommerce 11.2
+* Dọn gói phát hành, không còn đóng gói nhầm file nội bộ
+
+= 3.5.0 =
+* Hỗ trợ giao diện checkout mới của WooCommerce
 
 = 2.1.1 =
 * Fix một số lỗi về chính tả

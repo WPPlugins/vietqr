@@ -8,14 +8,16 @@
  * Author URI: https://casso.vn
  * Text Domain: vietqr
  * Domain Path: /languages
- * Version: 2.1.1
- * Tested up to: 6.0
+ * Version: 3.6.0
+ * Tested up to: 7.1
  * License: GNU General Public License v3.0
  */
 
 
 defined('ABSPATH') or exit;
-
+define( 'WC_GATEWAY_VIETQR_VERSION', '3.5.3' ); 
+define( 'WC_GATEWAY_VIETQR_URL', untrailingslashit( plugins_url( basename( plugin_dir_path( __FILE__ ) ), basename( __FILE__ ) ) ) );
+define( 'WC_GATEWAY_VIETQR_PATH', untrailingslashit( plugin_dir_path( __FILE__ ) ) );
 
 // Make sure WooCommerce is active
 if (!in_array('woocommerce/woocommerce.php', apply_filters('active_plugins', get_option('active_plugins')))) {
@@ -39,6 +41,21 @@ function vietqr_add_gateways($gateways)
     $gateways[] = 'WC_Gateway_VietQR';
     return $gateways;
 }
+
+add_action( 'woocommerce_blocks_loaded', 'woocommerce_vietqr_woocommerce_blocks_support' );
+
+function woocommerce_vietqr_woocommerce_blocks_support() {
+	if ( class_exists( 'Automattic\WooCommerce\Blocks\Payments\Integrations\AbstractPaymentMethodType' ) ) {
+		require_once dirname( __FILE__ ) . '/classes/class-wc-gateway-vietqr-blocks-support.php';
+		add_action(
+			'woocommerce_blocks_payment_method_type_registration',
+			function( Automattic\WooCommerce\Blocks\Payments\PaymentMethodRegistry $payment_method_registry ) {
+				$payment_method_registry->register( new WC_VietQR_Blocks_Support );
+			}
+		);
+	}
+}
+
 add_action( 'init', 'vietqr_add_settting');
 
 function vietqr_add_settting(){

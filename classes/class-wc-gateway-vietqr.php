@@ -25,6 +25,11 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 	 * @var array
 	 */
 	public $locale;
+	public $banks_list;
+	public $instructions;
+	public $prefix;
+	public $developer_id;
+	public $account_details;
 
 	/**
 	 * Constructor for the gateway.
@@ -45,17 +50,18 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 		//chỗ này cần cache lại, nếu ko sẽ bị gọi rất nhiều lần.
 		$this->banks_list =  $this->get_option('vietqr_banks');
 		$vietqr_banks_expired = $this->get_option("vietqr_banks_expired");
-		//luu cache 12h.
+		
+		//luu cache 1h.
 		$CACHE_LIFE = 1 * 60 * 60;
 
-		// if (!$this->banks_list || !$vietqr_banks_expired || $vietqr_banks_expired < time() || $vietqr_banks_expired >  time() + $CACHE_LIFE) {
+		if (!$this->banks_list || !$vietqr_banks_expired || $vietqr_banks_expired < time() || $vietqr_banks_expired >  time() + $CACHE_LIFE) {
 			//call api.
 			$this->banks_list = $this->get_banks_list();
 			$this->banks_list = json_decode($this->banks_list, true);
 			//load banklist.
 			$this->update_option("vietqr_banks", $this->banks_list);
 			$this->update_option("vietqr_banks_expired", time() + $CACHE_LIFE);
-		// }
+		}
 
 		// Load the settings.
 		$this->init_form_fields();
@@ -95,6 +101,8 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 		// Customer Emails.
 		add_action('woocommerce_email_before_order_table', array($this, 'email_instructions'), 10, 3);
 		add_action('woocommerce_api_vietqr/developer', array($this, 'vietqr_developer_payment_handler'));
+		wp_enqueue_style('vietqr-custome-styles', plugins_url('../assets/css/custom.css', __FILE__));
+
 	}
 	public function vietqr_developer_payment_handler()
 	{
@@ -539,11 +547,11 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 				<table class="table table-bordered" style="font-size: 15px;max-width: 800px;margin-left: auto;margin-right: auto;">
 				<tbody>
 				<tr class="" >
-						<td class="text-right"  style="text-align: right;">
+						<td class="text-right width-column-25"  style="text-align: right;">
 							<strong style="color: black;">' . __('Account name', 'woocommerce') . ':</strong>
 							<br>
 						</td>
-						<td class="text-left payment-instruction" style="text-align: left;">
+						<td class="text-left payment-instruction width-column-25" style="text-align: left;">
 							<div>
 								<span style="color: black;">' . esc_html($account_fields['account_name']['value']) . '</span>
 								<br>
@@ -551,19 +559,19 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 						</td>
 					</tr>
 					<tr class="" style="background-color:#FBFBFB;">
-						<td class="text-right"  style="text-align: right;">
+						<td class="text-right width-column-25"  style="text-align: right;">
 							<strong style="color: black;">' . __('Account number', 'vietqr') . ':</strong>
 						</td>
-						<td class="text-left payment-instruction" style="text-align: left;">
+						<td class="text-left payment-instruction width-column-25" style="text-align: left;">
 							<span style="color: black;">' . esc_html($account_fields['account_number']['value']) . '</span>
 						</td>
 					</tr>
 					<tr class="" style="">
-						<td class="text-right" style="text-align: right;">
+						<td class="text-right width-column-25" style="text-align: right;">
 							<strong style="color: black;">' . __('Bank', 'vietqr') . ':</strong>
 							<br>
 						</td>
-						<td class="text-left payment-instruction" style="text-align: left;">
+						<td class="text-left payment-instruction width-column-25" style="text-align: left;">
 							<div>
 								<span style="color: black;">' . esc_html($account_fields['bank_name']['value']) . '</span>
 								<br>
@@ -571,11 +579,11 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 						</td>
 					</tr>
 					<tr class="" style="">
-						<td class="text-right"  style="text-align: right;">
+						<td class="text-right width-column-25"  style="text-align: right;">
 							<strong style="color: black;">' . __('Amount', 'vietqr') . ':</strong>
 							<br>
 						</td>
-						<td class="text-left payment-instruction" style="text-align: left;">
+						<td class="text-left payment-instruction width-column-25" style="text-align: left;">
 							<div ng-switch-when="vcb" class="ng-scope">
 								<span style="color: black;">' . esc_html($account_fields['amount']['value']) . ' <sup>vnđ</sup></span>
 								<br>
@@ -583,10 +591,10 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 						</td>
 					</tr>
 					<tr class="" >
-						<td class="text-right" style="text-align: right;">
+						<td class="text-right width-column-25" style="text-align: right;">
 							<strong style="color: black;">' . __('Memo', 'vietqr') . '*:</strong>
 						</td>
-						<td class="text-left payment-instruction" style="text-align: left;">
+						<td class="text-left payment-instruction width-column-25" style="text-align: left;">
 							<strong>
 							' . esc_html($account_fields['memo']['value']) . '
 							</strong>
@@ -619,7 +627,7 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 					line-height: 1;
 				}
 
-				td{
+				.width-column-25 {
 					width: 25% ;
 				}
 				#qrcode canvas {
