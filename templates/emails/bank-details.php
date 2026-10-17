@@ -25,7 +25,7 @@ $vietqr_rows = array(
 	__('Memo', 'vietqr')           => '<strong>' . esc_html($vietqr_memo) . '</strong>',
 );
 ?>
-<table role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: 0 0 24px; border: 1px solid #e0e0e0; border-radius: 8px; border-collapse: separate;">
+<table class="vietqr-email" role="presentation" cellspacing="0" cellpadding="0" border="0" width="100%" style="margin: 0 0 24px; border: 1px solid #e0e0e0; border-radius: 8px; border-collapse: separate;">
 	<tr>
 		<td style="padding: 24px; text-align: center;">
 			<h2 style="margin: 0 0 4px; font-size: 18px;"><?php esc_html_e('Pay by bank transfer', 'vietqr'); ?></h2>
