@@ -8,7 +8,7 @@
  * Author URI: https://casso.vn
  * Text Domain: vietqr
  * Domain Path: /languages
- * Version: 4.0.2
+ * Version: 4.0.3
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Tested up to: 7.1
@@ -21,7 +21,7 @@
 
 
 defined('ABSPATH') or exit;
-define( 'WC_GATEWAY_VIETQR_VERSION', '4.0.2' ); // phải trùng Version ở header, CI kiểm tra khi deploy
+define( 'WC_GATEWAY_VIETQR_VERSION', '4.0.3' ); // phải trùng Version ở header, CI kiểm tra khi deploy
 define( 'WC_GATEWAY_VIETQR_URL', untrailingslashit( plugins_url( basename( plugin_dir_path( __FILE__ ) ), basename( __FILE__ ) ) ) );
 define( 'WC_GATEWAY_VIETQR_PATH', untrailingslashit( plugin_dir_path( __FILE__ ) ) );
 

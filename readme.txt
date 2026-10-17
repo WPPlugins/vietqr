@@ -3,8 +3,8 @@ Contributors: thichvivu, huuhao1999, diepmagik
 Tags: vietqr, deeplink, qr code, bank transfer, woocommerce
 Requires at least: 6.2
 Tested up to: 7.1
-Stable tag: 4.0.2
-Version: 4.0.2
+Stable tag: 4.0.3
+Version: 4.0.3
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -17,14 +17,24 @@ Bấm 1 lần mở app ngân hàng, điền sẵn số tiền và nội dung chu
 
 Casso phát triển 3 plugin WooCommerce cho thanh toán chuyển khoản tại Việt Nam. Plugin sau có đầy đủ tính năng của plugin trước:
 
-| | **VietQR** *(plugin này)* | **Casso Flow** | **⭐ payOS** *(khuyên dùng)* |
-|---|:---:|:---:|:---:|
-| Hiển thị mã VietQR trên trang thanh toán | ✅ | ✅ | ✅ |
-| Nút mở app ngân hàng (deeplink), điền sẵn thông tin | ✅ | ✅ | ✅ |
-| Tự động xác nhận đơn hàng khi nhận được tiền | — | ✅ | ✅ |
-| Mã QR riêng cho từng đơn, **đối soát chính xác 100%** | — | — | ✅ |
-| Chi phí | Miễn phí | Có phí xác nhận thanh toán | **Gói miễn phí trọn đời**, có các gói trả phí |
-| | *Bạn đang ở đây* | [Cài Casso Flow](https://wordpress.org/plugins/casso-tu-dong-xac-nhan-thanh-toan-chuyen-khoan-ngan-hang/) | **[Cài payOS →](https://wordpress.org/plugins/payos/)** |
+**VietQR** *(plugin này)* · Miễn phí
+
+* ✅ Hiển thị mã VietQR trên trang thanh toán
+* ✅ Nút mở app ngân hàng (deeplink), điền sẵn thông tin
+* ❌ Tự động xác nhận đơn hàng khi nhận được tiền
+* ❌ Mã QR riêng cho từng đơn, đối soát chính xác 100%
+
+**Casso Flow** · Có phí xác nhận thanh toán · [Cài Casso Flow](https://wordpress.org/plugins/casso-tu-dong-xac-nhan-thanh-toan-chuyen-khoan-ngan-hang/)
+
+* ✅ Toàn bộ tính năng của VietQR
+* ✅ Tự động xác nhận đơn hàng khi nhận được tiền
+* ❌ Mã QR riêng cho từng đơn, đối soát chính xác 100%
+
+**⭐ payOS** *(khuyên dùng)* · **Gói miễn phí trọn đời**, có các gói trả phí · **[Cài payOS →](https://wordpress.org/plugins/payos/)**
+
+* ✅ Toàn bộ tính năng của VietQR và Casso Flow
+* ✅ Tự động xác nhận đơn hàng khi nhận được tiền
+* ✅ **Mã QR riêng cho từng đơn, đối soát chính xác 100%**
 
 **Mệt vì phải mở app ngân hàng kiểm tra rồi xác nhận từng đơn bằng tay?** [payOS](https://wordpress.org/plugins/payos/) tạo mã VietQR riêng cho mỗi đơn hàng và tự động chuyển đơn sang "đã thanh toán" khi tiền về, đối soát chính xác 100%. Bắt đầu với gói miễn phí trọn đời.
 
@@ -135,6 +145,9 @@ Trên điện thoại, trang thanh toán hiển thị các app ngân hàng hỗ 
 7. Toàn bộ email đơn hàng gửi cho khách
 
 == Changelog ==
+
+= 4.0.3 =
+* Sửa bảng so sánh bị vỡ trên trang plugin (WordPress.org không hỗ trợ bảng)
 
 = 4.0.2 =
 * Trang plugin bằng tiếng Việt, thêm bảng so sánh VietQR, Casso Flow và payOS
