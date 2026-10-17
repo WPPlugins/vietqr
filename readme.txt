@@ -3,183 +3,203 @@ Contributors: thichvivu, huuhao1999, diepmagik
 Tags: vietqr, deeplink, qr code, bank transfer, woocommerce
 Requires at least: 6.2
 Tested up to: 7.1
-Stable tag: 4.0.1
-Version: 4.0.1
+Stable tag: 4.0.2
+Version: 4.0.2
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-One tap to pay: VietQR deeplinks open the customer's banking app with the amount and memo filled in. Plus QR codes for 48 banks & e-wallets.
+Bấm 1 lần mở app ngân hàng, điền sẵn số tiền và nội dung chuyển khoản (VietQR Deeplink). Kèm mã QR cho 48 ngân hàng & ví.
 
 == Description ==
 
-**One tap to pay. The banking app opens with the account, amount and transfer memo already filled in.**
+= VietQR, Casso Flow hay payOS? =
 
-VietQR brings **VietQR Deeplinks** to WooCommerce. On a phone, your customer taps their bank on the payment page and the banking app opens straight to a ready-made transfer: MB Bank, VietinBank iPay, BIDV SmartBanking, ACB ONE, OCB OMNI and more. They check the details and confirm. No typing account numbers, no forgotten order memo, no switching between screenshots and apps.
+Casso phát triển 3 plugin WooCommerce cho thanh toán chuyển khoản tại Việt Nam. Plugin sau có đầy đủ tính năng của plugin trước:
 
-On a computer, or with any other banking app, customers simply scan the VietQR code: the bank QR standard by NAPAS, accepted by **48 banks and e-wallets in Vietnam** including Vietcombank, VietinBank, BIDV, Agribank, Techcombank, MB, ACB, VPBank, TPBank, MoMo and ZaloPay.
+| | **VietQR** *(plugin này)* | **Casso Flow** | **⭐ payOS** *(khuyên dùng)* |
+|---|:---:|:---:|:---:|
+| Hiển thị mã VietQR trên trang thanh toán | ✅ | ✅ | ✅ |
+| Nút mở app ngân hàng (deeplink), điền sẵn thông tin | ✅ | ✅ | ✅ |
+| Tự động xác nhận đơn hàng khi nhận được tiền | — | ✅ | ✅ |
+| Mã QR riêng cho từng đơn, **đối soát chính xác 100%** | — | — | ✅ |
+| Chi phí | Miễn phí | Có phí xác nhận thanh toán | **Gói miễn phí trọn đời**, có các gói trả phí |
+| | *Bạn đang ở đây* | [Cài Casso Flow](https://wordpress.org/plugins/casso-tu-dong-xac-nhan-thanh-toan-chuyen-khoan-ngan-hang/) | **[Cài payOS →](https://wordpress.org/plugins/payos/)** |
 
-= Why shop owners use VietQR =
+**Mệt vì phải mở app ngân hàng kiểm tra rồi xác nhận từng đơn bằng tay?** [payOS](https://wordpress.org/plugins/payos/) tạo mã VietQR riêng cho mỗi đơn hàng và tự động chuyển đơn sang "đã thanh toán" khi tiền về, đối soát chính xác 100%. Bắt đầu với gói miễn phí trọn đời.
 
-* **More completed orders** – paying takes a tap or a scan instead of copying four fields by hand.
-* **Easy reconciliation** – every transfer carries a memo built from your prefix and the order number (for example `SHOP1024`).
-* **Fewer support messages** – the amount and memo are pre-filled, so customers do not send the wrong amount or forget the memo.
-* **Free** – no fees, no account to create; money goes straight to your bank account.
+= VietQR: thanh toán chỉ với 1 chạm =
 
-= How it works =
+**Bấm 1 lần, app ngân hàng mở ra với số tài khoản, số tiền và nội dung chuyển khoản đã điền sẵn.**
 
-1. Enter your bank and account number in WooCommerce > Settings > Payments > VietQR.
-2. Customers choose "Bank transfer (scan QR code)" at checkout. The order is put on hold.
-3. On the order received page they tap their banking app (phone) or scan the QR code (computer), and confirm the transfer.
-4. You receive the money with the order number in the memo and complete the order.
+VietQR đưa **VietQR Deeplink** vào WooCommerce. Trên điện thoại, khách chỉ cần bấm vào ngân hàng của mình ở trang thanh toán, app ngân hàng mở ra với giao dịch đã điền sẵn: MB Bank, VietinBank iPay, BIDV SmartBanking, ACB ONE, OCB OMNI... Khách kiểm tra lại và xác nhận. Không phải gõ số tài khoản, không quên nội dung chuyển khoản, không phải chuyển qua lại giữa ảnh chụp màn hình và app.
 
-= Features =
+Trên máy tính, hoặc với app ngân hàng khác, khách chỉ cần quét mã VietQR: chuẩn mã QR ngân hàng của NAPAS, được **48 ngân hàng và ví điện tử tại Việt Nam** hỗ trợ, gồm Vietcombank, VietinBank, BIDV, Agribank, Techcombank, MB, ACB, VPBank, TPBank, MoMo, ZaloPay...
 
-**Payment page**
+= Vì sao chủ shop chọn VietQR =
 
-* "Open banking app" buttons on phones, with an **Auto-fill** tag on apps that pre-fill the transfer (Android and iOS lists kept up to date from VietQR.io)
-* VietQR code with a "Save QR image" button (share sheet on phones, download on computers)
-* Copy buttons for the account number, amount and memo
-* Responsive card designed for phones first, matching the WordPress look and your theme's button colours
-* Customers can open the payment details again from My account > View order while the order is unpaid
+* **Chốt được nhiều đơn hơn** – thanh toán chỉ cần 1 chạm hoặc 1 lần quét, thay vì chép tay 4 thông tin.
+* **Đối soát dễ dàng** – mỗi giao dịch có nội dung gồm tiền tố của bạn và mã đơn hàng (ví dụ `SHOP1024`).
+* **Ít tin nhắn hỏi han** – số tiền và nội dung đã điền sẵn, khách không chuyển sai số tiền hay quên nội dung.
+* **Miễn phí** – không mất phí, không cần đăng ký tài khoản; tiền chuyển thẳng vào tài khoản ngân hàng của bạn.
 
-**Checkout**
+= Cách hoạt động =
 
-* Works with both the classic checkout and the WooCommerce Checkout block
-* Shows a few popular banks and a "+N other banks & e-wallets" tile instead of a wall of logos
-* Only offered when the store currency is VND
+1. Nhập ngân hàng và số tài khoản tại WooCommerce > Cài đặt > Thanh toán > VietQR.
+2. Khách chọn "Chuyển khoản ngân hàng (Quét mã QR)" khi thanh toán, đơn hàng chuyển sang trạng thái tạm giữ.
+3. Ở trang đặt hàng thành công, khách bấm vào app ngân hàng (điện thoại) hoặc quét mã QR (máy tính) rồi xác nhận chuyển khoản.
+4. Bạn nhận tiền với mã đơn hàng trong nội dung chuyển khoản và hoàn tất đơn.
 
-**Emails**
+= Tính năng =
 
-* QR code and bank transfer details in the order email, in HTML and plain text
-* Tested for compatibility with common email clients
+**Trang thanh toán**
 
-**Built to fit in**
+* Nút "Mở app ngân hàng" trên điện thoại, tag **Tự động điền** cho các app điền sẵn giao dịch (danh sách app Android và iOS tự cập nhật từ VietQR.io)
+* Mã VietQR kèm nút "Lưu ảnh QR" (mở menu chia sẻ trên điện thoại, tải file trên máy tính)
+* Nút sao chép số tài khoản, số tiền và nội dung chuyển khoản
+* Giao diện ưu tiên điện thoại, đồng bộ với WordPress và màu nút của theme
+* Khách xem lại thông tin thanh toán tại Tài khoản > Xem đơn hàng khi đơn chưa thanh toán
 
-* CSS and JavaScript are isolated (prefixed classes, no global scripts) so they do not clash with your theme or other plugins
-* Keeps working when VietQR.io is unreachable: the last known and bundled bank lists are used
-* Compatible with WooCommerce High-Performance Order Storage (HPOS) and multisite
-* Translation ready, Vietnamese included
+**Trang thanh toán (checkout)**
 
-**For developers**
+* Hỗ trợ cả checkout cổ điển và WooCommerce Checkout Block
+* Hiển thị vài ngân hàng phổ biến kèm ô "+N ngân hàng & ví khác" thay vì cả trăm logo
+* Chỉ hiển thị khi đơn vị tiền tệ của cửa hàng là VND
 
-* Override `templates/bank-details.php`, `templates/emails/bank-details.php` and `templates/plain/bank-details.php` from `yourtheme/vietqr/`
-* Filters: `vietqr_featured_bank_bins`, `vietqr_deeplink_apps`, `vietqr_deeplink_visible_apps`, `vietqr_supported_currencies`, `woocommerce_vietqr_account_fields`
-* Theme colours can be adjusted with the `--vietqr-*` CSS variables
+**Email**
 
-QR codes and deeplinks are provided by [VietQR.IO](https://www.vietqr.io).
+* Mã QR và thông tin chuyển khoản trong email đơn hàng, cả dạng HTML và văn bản thuần
+* Đã kiểm tra tương thích với các ứng dụng email phổ biến
+
+**Không xung đột với theme, plugin khác**
+
+* CSS và JavaScript được cô lập (class có tiền tố riêng, không dùng biến toàn cục)
+* Vẫn hoạt động khi VietQR.io không phản hồi: dùng danh sách ngân hàng đã lưu hoặc có sẵn trong plugin
+* Tương thích WooCommerce HPOS (High-Performance Order Storage) và multisite
+* Hỗ trợ dịch, có sẵn tiếng Việt
+
+**Dành cho lập trình viên**
+
+* Ghi đè template `templates/bank-details.php`, `templates/emails/bank-details.php`, `templates/plain/bank-details.php` tại `yourtheme/vietqr/`
+* Filter: `vietqr_featured_bank_bins`, `vietqr_deeplink_apps`, `vietqr_deeplink_visible_apps`, `vietqr_supported_currencies`, `woocommerce_vietqr_account_fields`
+* Chỉnh màu qua các biến CSS `--vietqr-*`
+
+Mã QR và deeplink được cung cấp bởi [VietQR.IO](https://www.vietqr.io).
 
 == External services ==
 
-This plugin connects to the following services operated by VietQR.io (https://www.vietqr.io):
+Plugin kết nối tới các dịch vụ sau của VietQR.io (https://www.vietqr.io):
 
-* `api.vietqr.io` – downloads the list of supported banks (at most once per hour). Data sent: the site URL.
-* `img.vietqr.io` – renders the QR code image shown on the order received page and in emails. Data sent: bank code, account number, account name, amount and transfer memo of the order.
-* `api.vietqr.io/v2/android-app-deeplinks` and `api.vietqr.io/v2/ios-app-deeplinks` – list of banking apps that support deeplinks (at most twice per day). No order data is sent.
-* `dl.vietqr.io` – only when a customer taps an "Open banking app" button. Data sent: bank code, account number, account name, amount, transfer memo and the order received page URL to return to.
-* `cdn.vietqr.io` – bank and app logos shown at checkout and on the payment page (a few app logos may be served by the app stores, e.g. `play-lh.googleusercontent.com`).
+* `api.vietqr.io` – tải danh sách ngân hàng (tối đa 1 lần/giờ). Dữ liệu gửi đi: địa chỉ website.
+* `img.vietqr.io` – tạo ảnh mã QR hiển thị ở trang đặt hàng thành công và trong email. Dữ liệu gửi đi: mã ngân hàng, số tài khoản, tên tài khoản, số tiền và nội dung chuyển khoản của đơn hàng.
+* `api.vietqr.io/v2/android-app-deeplinks` và `api.vietqr.io/v2/ios-app-deeplinks` – danh sách app ngân hàng hỗ trợ deeplink (tối đa 2 lần/ngày). Không gửi dữ liệu đơn hàng.
+* `dl.vietqr.io` – chỉ khi khách bấm nút "Mở app ngân hàng". Dữ liệu gửi đi: mã ngân hàng, số tài khoản, tên tài khoản, số tiền, nội dung chuyển khoản và địa chỉ trang đặt hàng thành công để quay lại.
+* `cdn.vietqr.io` – logo ngân hàng và app ở trang thanh toán (một số logo app có thể lấy từ kho ứng dụng, ví dụ `play-lh.googleusercontent.com`).
 
-Terms of service and privacy policy: https://www.vietqr.io
+Điều khoản sử dụng và chính sách bảo mật: https://www.vietqr.io
 
 == Frequently Asked Questions ==
 
-= Is it free? =
+= Plugin có miễn phí không? =
 
-Yes. The plugin, the QR codes and the deeplinks are free. Money is transferred directly from your customer's bank account to yours; VietQR does not hold or touch it.
+Có. Plugin, mã QR và deeplink đều miễn phí. Tiền được chuyển thẳng từ tài khoản của khách vào tài khoản của bạn; VietQR không giữ hay can thiệp vào dòng tiền.
 
-= Which banking apps open with the details filled in? =
+= App ngân hàng nào mở ra với thông tin điền sẵn? =
 
-Apps marked "Auto-fill" on the payment page (currently MB Bank, VietinBank iPay, BIDV SmartBanking, ACB ONE and OCB OMNI). The list comes from VietQR.io and grows as banks add support. Other apps still open, and the customer scans the saved QR code inside the app.
+Các app có tag "Tự động điền" ở trang thanh toán (hiện gồm MB Bank, VietinBank iPay, BIDV SmartBanking, ACB ONE và OCB OMNI). Danh sách lấy từ VietQR.io và sẽ tăng thêm khi các ngân hàng hỗ trợ. Các app khác vẫn mở được, khách quét ảnh QR đã lưu trong app.
 
-= Which currencies are supported? =
+= Plugin có tự động xác nhận thanh toán không? =
 
-VietQR codes are in Vietnamese dong, so the payment method is only shown when the store currency is VND. Developers can change this with the `vietqr_supported_currencies` filter.
+Không. Đơn hàng ở trạng thái tạm giữ cho tới khi bạn xác nhận đã nhận tiền; nội dung chuyển khoản có mã đơn hàng nên rất dễ đối chiếu. Nếu muốn đơn hàng tự động xác nhận, hãy dùng [payOS](https://wordpress.org/plugins/payos/) (có gói miễn phí trọn đời) hoặc [Casso Flow](https://wordpress.org/plugins/casso-tu-dong-xac-nhan-thanh-toan-chuyen-khoan-ngan-hang/).
 
-= Can I choose which bank logos are shown at checkout? =
+= Plugin hỗ trợ đơn vị tiền tệ nào? =
 
-The checkout shows a few well known banks and a "+N other banks & e-wallets" tile. Use the `vietqr_featured_bank_bins` filter to return your own list of bank BIN codes.
+Mã VietQR dùng đồng Việt Nam nên phương thức thanh toán chỉ hiển thị khi cửa hàng dùng VND. Lập trình viên có thể thay đổi bằng filter `vietqr_supported_currencies`.
 
-= How do the "Open banking app" buttons work? =
+= Có chọn được logo ngân hàng hiển thị ở trang thanh toán không? =
 
-On a phone, the payment page shows the banking apps that support VietQR deeplinks. Tapping one opens the app with the payment details filled in; the customer only confirms the transfer. On a computer the customer scans the QR code instead. The buttons can be turned off in the settings, and developers can change the list with the `vietqr_deeplink_apps` filter.
+Trang thanh toán hiển thị vài ngân hàng phổ biến và ô "+N ngân hàng & ví khác". Dùng filter `vietqr_featured_bank_bins` để trả về danh sách mã BIN ngân hàng bạn muốn.
 
-= Does the plugin confirm payments automatically? =
+= Nút "Mở app ngân hàng" hoạt động thế nào? =
 
-No. Orders are put on hold until you confirm the transfer. The transfer memo contains the order number so it is easy to match.
+Trên điện thoại, trang thanh toán hiển thị các app ngân hàng hỗ trợ VietQR Deeplink. Bấm vào một app, app mở ra với thông tin chuyển khoản đã điền sẵn, khách chỉ cần xác nhận. Trên máy tính, khách quét mã QR. Có thể tắt các nút này trong phần cài đặt; lập trình viên có thể đổi danh sách bằng filter `vietqr_deeplink_apps`.
 
 == Screenshots ==
 
-1. On a phone: bank transfer details with copy buttons, and "Open banking app" buttons. Apps tagged "Auto-fill" open with the account, amount and memo filled in
-2. On a phone: the VietQR code and the "Save QR image" button
-3. On a computer: the QR code next to the bank transfer details
-4. At checkout: VietQR with popular banks and a "+N other banks & e-wallets" tile
-5. Settings: your bank, account and the deeplink option
-6. Order email: QR code and bank transfer details
-7. The complete order email sent to the customer
+1. Trên điện thoại: thông tin chuyển khoản kèm nút sao chép và các nút "Mở app ngân hàng". App có tag "Tự động điền" mở ra với số tài khoản, số tiền, nội dung đã điền sẵn
+2. Trên điện thoại: mã VietQR và nút "Lưu ảnh QR"
+3. Trên máy tính: mã QR bên cạnh thông tin chuyển khoản
+4. Ở bước chọn phương thức thanh toán: VietQR với các ngân hàng phổ biến và ô "+N ngân hàng & ví khác"
+5. Trang cài đặt: ngân hàng, số tài khoản và tuỳ chọn deeplink
+6. Email đơn hàng: mã QR và thông tin chuyển khoản
+7. Toàn bộ email đơn hàng gửi cho khách
 
 == Changelog ==
 
+= 4.0.2 =
+* Trang plugin bằng tiếng Việt, thêm bảng so sánh VietQR, Casso Flow và payOS
+
 = 4.0.1 =
-* New plugin page: cover, description and screenshots showing VietQR deeplinks
+* Trang plugin mới: ảnh bìa, mô tả và ảnh chụp màn hình giới thiệu VietQR Deeplink
 
 = 4.0.0 =
-* New: "Open banking app" buttons on mobile using VietQR deeplinks, with the account, amount and memo filled in (can be turned off in the settings)
-* New payment card design: responsive on mobile, matches the WordPress 7 look, copy buttons and a clear transfer memo
-* QR code uses the new VietQR "payos" template
-* CSS and JavaScript are isolated: every class is prefixed with vietqr, no IDs, no global JavaScript, styles hold up against theme rules for buttons, images and lists
-* Customers can see the QR code again from My account > View order while the order is awaiting payment
-* "Save QR image" really saves the image: share sheet on mobile, file download on desktop
-* Separate HTML and plain-text email templates; plain-text emails no longer contain HTML
-* Works when WooCommerce is network-activated on multisite
-* Uses selectWoo bundled with WooCommerce instead of an outdated Select2 copy
-* Removed the Developer ID setting and its connection to vietqr.devgioi.com
-* Breaking: templates/bank-details.php and the CSS class names changed. Themes that override the template or style the old classes (list-bank, #qrcode, #downloadQR...) need to be updated
+* Mới: nút "Mở app ngân hàng" trên điện thoại bằng VietQR Deeplink, điền sẵn số tài khoản, số tiền và nội dung (có thể tắt trong cài đặt)
+* Giao diện thanh toán mới: tối ưu cho điện thoại, đồng bộ phong cách WordPress 7, nút sao chép và nội dung chuyển khoản nổi bật
+* Mã QR dùng mẫu "payos" mới của VietQR
+* CSS và JavaScript được cô lập: class có tiền tố vietqr, không dùng id, không có biến JavaScript toàn cục, không bị style của theme làm vỡ
+* Khách xem lại mã QR tại Tài khoản > Xem đơn hàng khi đơn đang chờ thanh toán
+* Nút "Lưu ảnh QR" lưu được ảnh thật: menu chia sẻ trên điện thoại, tải file trên máy tính
+* Tách template email HTML và văn bản thuần; email văn bản thuần không còn lẫn HTML
+* Chạy được khi WooCommerce được kích hoạt cho toàn mạng (multisite)
+* Dùng selectWoo có sẵn trong WooCommerce thay cho bản Select2 cũ
+* Gỡ bỏ tuỳ chọn Developer ID và kết nối tới vietqr.devgioi.com
+* Thay đổi không tương thích ngược: template templates/bank-details.php và tên class CSS đã đổi. Theme ghi đè template hoặc style theo class cũ (list-bank, #qrcode, #downloadQR...) cần cập nhật lại
 
 = 3.8.0 =
-* Checkout shows a few popular banks and a "+N other banks & e-wallets" tile instead of every bank logo
-* Payment method is only offered when the store currency is VND
-* Amount on the order received page and emails is formatted with the store currency
-* QR and bank details moved to an overridable template (yourtheme/vietqr/bank-details.php)
-* Checkout block script rebuilt with @wordpress/scripts, smaller and compatible with older WordPress versions
-* All strings use the vietqr text domain, updated Vietnamese translation
-* Readme rewritten in English, requires WordPress 6.2 and PHP 7.4
+* Trang thanh toán chỉ hiển thị vài ngân hàng phổ biến kèm ô "+N ngân hàng & ví khác" thay vì toàn bộ logo
+* Chỉ hiển thị phương thức thanh toán khi cửa hàng dùng VND
+* Số tiền ở trang đặt hàng thành công và email được định dạng theo tiền tệ của cửa hàng
+* Mã QR và thông tin chuyển khoản chuyển sang template có thể ghi đè (yourtheme/vietqr/bank-details.php)
+* Script Checkout Block được build lại bằng @wordpress/scripts, nhẹ hơn và tương thích WordPress cũ hơn
+* Toàn bộ chuỗi dùng text domain vietqr, cập nhật bản dịch tiếng Việt
+* Yêu cầu WordPress 6.2 và PHP 7.4
 
 = 3.7.0 =
-* Checkout keeps working when the VietQR server does not respond: the last known or bundled bank list is used
-* Faster bank list loading, no API call on every page load
-* QR code is correct for account names with Vietnamese accents or special characters
-* Payment method is enabled by default on new installs
-* Compatible with WooCommerce High-Performance Order Storage (HPOS)
-* Safer output escaping
+* Trang thanh toán vẫn hoạt động khi máy chủ VietQR không phản hồi: dùng danh sách ngân hàng đã lưu hoặc có sẵn trong plugin
+* Tải danh sách ngân hàng nhanh hơn, không gọi API ở mỗi lượt tải trang
+* Mã QR hiển thị đúng với tên tài khoản có dấu hoặc ký tự đặc biệt
+* Bật sẵn phương thức thanh toán khi cài mới
+* Tương thích WooCommerce HPOS (High-Performance Order Storage)
+* Tăng cường bảo mật khi hiển thị dữ liệu
 
 = 3.6.0 =
-* Tested with WordPress 7.1 and WooCommerce 11.2
-* Cleaner release package without internal files
+* Kiểm tra tương thích WordPress 7.1 và WooCommerce 11.2
+* Gói phát hành gọn hơn, không còn file nội bộ
 
 = 3.5.0 =
-* Support for the new WooCommerce Checkout block
+* Hỗ trợ giao diện checkout mới (Checkout Block) của WooCommerce
 
 = 2.1.1 =
-* Spelling fixes
+* Sửa lỗi chính tả
 
 = 2.1 =
-* Support 20 more banks
+* Hỗ trợ thêm 20 ngân hàng
 
 = 1.7 =
-* Compatibility fixes for some themes
+* Sửa lỗi tương thích với một số theme
 
 = 1.5 =
-* Fixed display of QR codes in emails
+* Sửa lỗi hiển thị mã QR trong email
 
 = 1.4 =
-* Cache API calls to improve performance
+* Cache kết quả gọi API để tăng tốc
 
 = 1.3 =
-* Improve performance
+* Cải thiện hiệu năng
 
 = 1.2 =
-* Show a button to download the QR code on mobile
+* Hiển thị nút tải mã QR trên điện thoại
 
 = 1.0.0 =
-* First version
-* Support 50 Vietnamese banks
+* Phiên bản đầu tiên
+* Hỗ trợ 50 ngân hàng Việt Nam
