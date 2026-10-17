@@ -8,14 +8,15 @@
  * Author URI: https://casso.vn
  * Text Domain: vietqr
  * Domain Path: /languages
- * Version: 3.6.0
+ * Version: 3.7.0
  * Tested up to: 7.1
+ * Requires Plugins: woocommerce
  * License: GNU General Public License v3.0
  */
 
 
 defined('ABSPATH') or exit;
-define( 'WC_GATEWAY_VIETQR_VERSION', '3.5.3' ); 
+define( 'WC_GATEWAY_VIETQR_VERSION', '3.7.0' ); // phải trùng Version ở header, CI kiểm tra khi deploy
 define( 'WC_GATEWAY_VIETQR_URL', untrailingslashit( plugins_url( basename( plugin_dir_path( __FILE__ ) ), basename( __FILE__ ) ) ) );
 define( 'WC_GATEWAY_VIETQR_PATH', untrailingslashit( plugin_dir_path( __FILE__ ) ) );
 
@@ -29,8 +30,16 @@ add_action('plugins_loaded', 'vietqr_gateway_init', 11);
 
 function vietqr_gateway_init()
 {
-    require_once(plugin_basename('classes/class-wc-gateway-vietqr.php'));
+    require_once __DIR__ . '/classes/class-wc-gateway-vietqr.php';
 }
+
+// Khai báo tương thích HPOS và Checkout Block
+add_action('before_woocommerce_init', function () {
+    if (class_exists(\Automattic\WooCommerce\Utilities\FeaturesUtil::class)) {
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('custom_order_tables', __FILE__, true);
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility('cart_checkout_blocks', __FILE__, true);
+    }
+});
 
 //register vietqr gateway 
 add_filter('woocommerce_payment_gateways', 'vietqr_add_gateways');

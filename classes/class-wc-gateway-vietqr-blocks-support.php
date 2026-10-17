@@ -27,10 +27,8 @@ final class WC_VietQR_Blocks_Support extends AbstractPaymentMethodType {
 	 * @return boolean
 	 */
 	public function is_active() {
-		$payment_gateways_class   = WC()->payment_gateways();
-		$payment_gateways         = $payment_gateways_class->payment_gateways();
-
-		return $payment_gateways['vietqr']->is_available();
+		$gateway = $this->get_gateway();
+		return $gateway ? $gateway->is_available() : false;
 	}
 
 	/**
@@ -60,7 +58,7 @@ final class WC_VietQR_Blocks_Support extends AbstractPaymentMethodType {
 		);
 		wp_set_script_translations(
 			'wc-vietqr-blocks-integration',
-			'woocommerce-gateway-vietqr'
+			'vietqr'
 		);
 		return [ 'wc-vietqr-blocks-integration' ];
 	}
@@ -76,7 +74,7 @@ final class WC_VietQR_Blocks_Support extends AbstractPaymentMethodType {
 			'description' => $this->get_setting( 'description' ),
 			'supports'    => $this->get_supported_features(),
 			'logo_url'    => WC_GATEWAY_VIETQR_URL . '/assets/img/vietqr.png',
-			'vietqr_banks' => $this->get_setting('vietqr_banks')["data"],
+			'vietqr_banks' => WC_Gateway_VietQR::get_banks()['data'],
 		];
 	}
 
@@ -86,7 +84,12 @@ final class WC_VietQR_Blocks_Support extends AbstractPaymentMethodType {
 	 * @return string[]
 	 */
 	public function get_supported_features() {
-		$payment_gateways = WC()->payment_gateways->payment_gateways();
-		return $payment_gateways['vietqr']->supports;
+		$gateway = $this->get_gateway();
+		return $gateway ? $gateway->supports : [];
+	}
+
+	private function get_gateway() {
+		$payment_gateways = WC()->payment_gateways()->payment_gateways();
+		return $payment_gateways['vietqr'] ?? null;
 	}
 }

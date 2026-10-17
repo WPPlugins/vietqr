@@ -3,8 +3,8 @@ Contributors: thichvivu, huuhao1999, diepmagik
 Tags: vietqr, viet qr, qrcode, vietcombank, techcombank
 Requires at least: 4.7
 Tested up to: 7.1
-Stable tag: 3.6.0
-Version: 3.6.0
+Stable tag: 3.7.0
+Version: 3.7.0
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -66,6 +66,16 @@ Danh sách các ngân hàng đã hỗ trợ quét mã VietQR trong App:
 * Ubank - TMCP Việt Nam Thịnh Vượng - Ngân hàng số Ubank by VPBank
 * KBank - Ngân hàng Đại chúng TNHH Kasikornbank
 
+== Dịch vụ bên ngoài ==
+
+Plugin kết nối tới các dịch vụ sau của VietQR.io (https://www.vietqr.io):
+
+* `api.vietqr.io` – tải danh sách ngân hàng (tối đa 1 lần/giờ). Dữ liệu gửi đi: địa chỉ website.
+* `img.vietqr.io` – ảnh mã QR hiển thị trên trang cảm ơn và email. Dữ liệu gửi đi: mã ngân hàng, số tài khoản, tên tài khoản, số tiền và nội dung chuyển khoản của đơn hàng.
+* `vietqr.devgioi.com` – chỉ khi quản trị viên nhập Developer ID. Dữ liệu gửi đi: Developer ID và địa chỉ website.
+
+Điều khoản và chính sách: https://www.vietqr.io
+
 == Frequently Asked Questions ==
 
 == Screenshots ==
@@ -77,6 +87,14 @@ Danh sách các ngân hàng đã hỗ trợ quét mã VietQR trong App:
 4. Giao diện email thông báo cho người dùng đã đặt hàng thành công, quét mã để thanh toán.
 
 == Changelog ==
+
+= 3.7.0 =
+* Trang thanh toán không còn lỗi khi máy chủ VietQR không phản hồi: dùng danh sách ngân hàng đã lưu hoặc danh sách đóng gói sẵn
+* Tải danh sách ngân hàng nhanh hơn, không gọi API ở mỗi lượt tải trang
+* Mã QR hiển thị đúng với tên tài khoản có dấu hoặc ký tự đặc biệt
+* Bật sẵn phương thức thanh toán khi cài mới
+* Tương thích HPOS (High-Performance Order Storage) của WooCommerce
+* Gỡ endpoint vietqr/developer, tăng cường bảo mật khi hiển thị dữ liệu
 
 = 3.6.0 =
 * Kiểm tra tương thích WordPress 7.1 và WooCommerce 11.2

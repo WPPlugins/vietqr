@@ -1,7 +1,5 @@
 <?php
 
-use Automattic\Jetpack\Sync\Functions;
-
 if (!defined('ABSPATH')) {
 	exit; // Exit if accessed directly.
 }
@@ -25,17 +23,22 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 	 * @var array
 	 */
 	public $locale;
-	public $banks_list;
 	public $instructions;
 	public $prefix;
 	public $developer_id;
 	public $account_details;
 
+	static private $URL_BANKS_LIST = "https://api.vietqr.io/v2/banks";
+
+	//cache danh sách ngân hàng: transient 1h, bản tốt gần nhất lưu vĩnh viễn, cuối cùng là file đóng gói sẵn.
+	const BANKS_TRANSIENT = 'vietqr_banks';
+	const BANKS_LAST_GOOD_OPTION = 'vietqr_banks_last_good';
+	const BANKS_CACHE_LIFE = HOUR_IN_SECONDS;
+	const BANKS_RETRY_AFTER = 5 * MINUTE_IN_SECONDS;
+
 	/**
 	 * Constructor for the gateway.
 	 */
-	static private $URL_BANKS_LIST = "https://api.vietqr.io/v2/banks";
-	static private $URL_QRCODE = "https://api.vietqr.io/v2/generate";
 	public function __construct()
 	{
 		$this->id                 = 'vietqr';
@@ -44,24 +47,6 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 		$this->icon               = apply_filters('woocommerce_icon_vietqr', plugins_url('../assets/img/vietqr.png', __FILE__));
 		$this->method_title       = __('Direct bank transfer (Scan VietQR)', 'vietqr');
 		$this->method_description = __('Take payments by scanning QR code with Vietnamese banking App. Supported by most major banks in Vietnam', 'vietqr');
-
-		global $wp_session;
-
-		//chỗ này cần cache lại, nếu ko sẽ bị gọi rất nhiều lần.
-		$this->banks_list =  $this->get_option('vietqr_banks');
-		$vietqr_banks_expired = $this->get_option("vietqr_banks_expired");
-		
-		//luu cache 1h.
-		$CACHE_LIFE = 1 * 60 * 60;
-
-		if (!$this->banks_list || !$vietqr_banks_expired || $vietqr_banks_expired < time() || $vietqr_banks_expired >  time() + $CACHE_LIFE) {
-			//call api.
-			$this->banks_list = $this->get_banks_list();
-			$this->banks_list = json_decode($this->banks_list, true);
-			//load banklist.
-			$this->update_option("vietqr_banks", $this->banks_list);
-			$this->update_option("vietqr_banks_expired", time() + $CACHE_LIFE);
-		}
 
 		// Load the settings.
 		$this->init_form_fields();
@@ -100,47 +85,83 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 		add_action('woocommerce_thankyou_vietqr', array($this, 'thankyou_page'));
 		// Customer Emails.
 		add_action('woocommerce_email_before_order_table', array($this, 'email_instructions'), 10, 3);
-		add_action('woocommerce_api_vietqr/developer', array($this, 'vietqr_developer_payment_handler'));
 		wp_enqueue_style('vietqr-custome-styles', plugins_url('../assets/css/custom.css', __FILE__));
 
 	}
-	public function vietqr_developer_payment_handler()
-	{
-		//serving to support customers and developers to install vietqr
-		header('Content-type: application/json');
-		preg_match('/(http(|s)):\/\/(.*?)\//si',  WC()->api_request_url(''), $output);
-		$developer = array(
-			'developer_id'   => $this->developer_id,
-			'php_version' => phpversion(),
-			'url' => $output[0],
-			'prefix' => $this->get_option('prefix'),
-			'account' => $this->account_details,
-			'website_name' => get_bloginfo('name'),
-			'wordpress_version' => get_bloginfo('version')
-		);
-		echo json_encode($developer);
-		die();
-	}
+
 	/**
-	 * Initialise Gateway Settings Form Fields. 
-	 * 
+	 * Danh sách ngân hàng dạng array('data' => [...]), không bao giờ null.
+	 * Chỉ gọi API khi cache hết hạn, lỗi API thì dùng bản tốt gần nhất hoặc file đóng gói sẵn.
 	 */
-	public function console_log($output, $with_script_tags = true)
+	public static function get_banks()
 	{
-		$js_code = 'console.log(' . json_encode($output, JSON_HEX_TAG) .
-			');';
-		if ($with_script_tags) {
-			$js_code = '<script>' . $js_code . '</script>';
+		$banks = get_transient(self::BANKS_TRANSIENT);
+		if (self::is_valid_banks($banks)) {
+			return $banks;
 		}
-		echo $js_code;
+
+		$banks = self::fetch_banks();
+		if (self::is_valid_banks($banks)) {
+			set_transient(self::BANKS_TRANSIENT, $banks, self::BANKS_CACHE_LIFE);
+			update_option(self::BANKS_LAST_GOOD_OPTION, $banks, false);
+			self::cleanup_legacy_banks_cache();
+			return $banks;
+		}
+
+		//API lỗi: dùng tạm bản cũ, thử lại sau vài phút thay vì gọi API ở mọi request.
+		$banks = get_option(self::BANKS_LAST_GOOD_OPTION);
+		if (!self::is_valid_banks($banks)) {
+			$banks = self::bundled_banks();
+		}
+		set_transient(self::BANKS_TRANSIENT, $banks, self::BANKS_RETRY_AFTER);
+		return $banks;
 	}
+
+	private static function is_valid_banks($banks)
+	{
+		return is_array($banks) && !empty($banks['data']) && is_array($banks['data']);
+	}
+
+	private static function fetch_banks()
+	{
+		$response = wp_remote_get(self::$URL_BANKS_LIST, array(
+			'timeout' => 3,
+			'headers' => array(
+				'x-api-key' => 'we-l0v3-v1et-qr',
+				"x-client-id" => get_site_url(),
+			),
+		));
+		if (is_wp_error($response) || wp_remote_retrieve_response_code($response) !== 200) {
+			return null;
+		}
+		return json_decode(wp_remote_retrieve_body($response), true);
+	}
+
+	private static function bundled_banks()
+	{
+		$file = dirname(__DIR__) . '/assets/data/banks.json';
+		$json = is_readable($file) ? file_get_contents($file) : false;
+		$banks = $json ? json_decode($json, true) : null;
+		return self::is_valid_banks($banks) ? $banks : array('data' => array());
+	}
+
+	//bản cũ lưu danh sách ngân hàng trong settings của gateway (autoload), xóa đi cho nhẹ.
+	private static function cleanup_legacy_banks_cache()
+	{
+		$settings = get_option('woocommerce_vietqr_settings');
+		if (is_array($settings) && (isset($settings['vietqr_banks']) || isset($settings['vietqr_banks_expired']))) {
+			unset($settings['vietqr_banks'], $settings['vietqr_banks_expired']);
+			update_option('woocommerce_vietqr_settings', $settings);
+		}
+	}
+
 	public function init_form_fields()
 	{
 		$default_prefix = "WCORDER";
 
 		//Tự động sinh prefix đơn hàng cho website.
 		//ví dụ website my.casso.vn thì prefix là CASSO.
-		$server_domain = $_SERVER['SERVER_NAME'];
+		$server_domain = (string) wp_parse_url(home_url(), PHP_URL_HOST);
 		$better_prefix = $this->guess_company_name_from_domain($server_domain);
 		if (strlen($better_prefix) >= 4 && strlen($better_prefix) <= 8) {
 			$default_prefix  = $better_prefix;
@@ -151,7 +172,7 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 				'title'   => __('Enable/Disable', 'woocommerce'),
 				'type'    => 'checkbox',
 				'label'   => __('Enable bank transfer', 'woocommerce'),
-				'default' => 'true',
+				'default' => 'yes',
 			),
 			'title'           => array(
 				'title'       => __('Title', 'woocommerce'),
@@ -217,10 +238,8 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 				if (!state.id) {
 					return state.text;
 				}
-				var $state = jQuery(
-					'<span ><img style="vertical-align: middle;" src="' + state.title + '"  width="80px"/> ' + state.text + '</span>'
-				);
-				return $state;
+				var $img = jQuery('<img style="vertical-align: middle;" width="80px"/>').attr('src', state.title);
+				return jQuery('<span></span>').append($img).append(document.createTextNode(' ' + state.text));
 			}
 		</script>
 		<tr valign="top">
@@ -229,16 +248,21 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 				<select id='vietqr_bank_selector2' style='width: 100%' name="vietqr_bank_name[0]">
 					<?php
 
-					foreach ($this->banks_list['data'] as $bank) {
+					$banks = self::get_banks();
+					foreach ($banks['data'] as $bank) {
 						$selected = "";
 						if ($this->account_details[0]['bank_id'] == $bank['bin'])
 							$selected  = "selected";
 						$option_name  = "vietqr_bank_id_" . $bank['bin'];
 						$option_value = $bank['bin'] . ":" . $bank['name'];
 						$option_title = $bank['logo'];
-						$option_text  = $bank['short_name'] . ' - ' . $bank['name'];
+						$option_text  = ($bank['short_name'] ?? $bank['shortName'] ?? '') . ' - ' . $bank['name'];
 
-						echo '<option name="' . esc_html($option_name) . '" value="' . esc_html($option_value) . '" title="' . esc_html($option_title) . '" ' . $selected . '>' . esc_html($option_text) . '</option>';
+						echo '<option name="' . esc_attr($option_name) . '" value="' . esc_attr($option_value) . '" title="' . esc_url($option_title) . '" ' . $selected . '>' . esc_html($option_text) . '</option>';
+					}
+					if (empty($banks['data']) && !empty($this->account_details[0]['bank_id'])) {
+						$saved = $this->account_details[0];
+						echo '<option value="' . esc_attr($saved['bank_id'] . ':' . $saved['bank_name']) . '" selected>' . esc_html($saved['bank_name']) . '</option>';
 					}
 					?>
 				</select>
@@ -248,7 +272,7 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 			<th scope="row" class="titledesc"><?php echo __('Account name', 'vietqr') ?>:</th>
 			<td class="forminp" id="vietqr_accounts">
 				<?php
-				echo '<input type="text" value="' . esc_html($this->account_details[0]['account_name']) . '" name="vietqr_account_name[0]" />';
+				echo '<input type="text" value="' . esc_attr($this->account_details[0]['account_name']) . '" name="vietqr_account_name[0]" />';
 				?>
 			</td>
 		</tr>
@@ -256,7 +280,7 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 			<th scope="row" class="titledesc"><?php echo __('Account number', 'vietqr') ?>:</th>
 			<td class="forminp" id="vietqr_accounts">
 				<?php
-				echo '<input type="text" value="' . esc_html($this->account_details[0]['account_number']) . '" name="vietqr_account_number[0]" />';
+				echo '<input type="text" value="' . esc_attr($this->account_details[0]['account_number']) . '" name="vietqr_account_number[0]" />';
 				?>
 			</td>
 			</td>
@@ -265,7 +289,7 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 			<th scope="row" class="titledesc"><?php echo __('Developer ID', 'vietqr') ?>:</th>
 			<td class="forminp" id="vietqr_accounts">
 			
-				<input type="text" value="<?php echo esc_html($this->developer_id) ?>" name="vietqr_developer_id[0]" style="max-width: 150px;"/>
+				<input type="text" value="<?php echo esc_attr($this->developer_id) ?>" name="vietqr_developer_id[0]" style="max-width: 150px;"/>
 				</br>
 				<label for="bank_transfer" style="font-size: 11px; font-style: oblique;margin-top: 10px;"><?php echo __('Chúng tôi sẽ xét duyệt và gửi quà qua Momo bạn nếu đủ điều kiện', 'casso-wordpress-plugin') ?></label>
 			</td>
@@ -287,8 +311,12 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 
 			$account_names   = wc_clean(wp_unslash($_POST['vietqr_account_name']));
 			$account_numbers = wc_clean(wp_unslash($_POST['vietqr_account_number']));
-			$bank_names      = wc_clean(wp_unslash($_POST['vietqr_bank_name']));
-			$bank_names   = explode(":", $bank_names[0]);
+			$bank_names      = isset($_POST['vietqr_bank_name']) ? wc_clean(wp_unslash($_POST['vietqr_bank_name'])) : array();
+			$bank_names   = explode(":", $bank_names[0] ?? '', 2);
+			//không tải được danh sách ngân hàng thì giữ ngân hàng đã lưu.
+			if (count($bank_names) < 2) {
+				$bank_names = array($this->account_details[0]['bank_id'] ?? '', $this->account_details[0]['bank_name'] ?? '');
+			}
 			$accounts[] = array(
 				'account_name'   => $account_names[0],
 				'account_number' => $account_numbers[0],
@@ -489,15 +517,15 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 
 			<div style="">
 				<div id="qrcode" style="text-align: center;">
-					<img src="' . esc_html($qrcode_url) . '"  alt="VietQR QR Image" width="400px" />
+					<img src="' . esc_url($qrcode_url) . '"  alt="VietQR QR Image" width="400px" />
 				</div>
 
 				<!--buton download on email.-->
-				<a style="max-width:200px; margin: 0 auto;background-color: limegreen; color:white; display:' . ($is_sent_email ? 'block' : 'none') . '" href="' . esc_html($qrcode_page) . '" target="_blank" >
+				<a style="max-width:200px; margin: 0 auto;background-color: limegreen; color:white; display:' . ($is_sent_email ? 'block' : 'none') . '" href="' . esc_url($qrcode_page) . '" target="_blank" >
 					Tải QR Code             
 				</a>
 				
-				<a id="downloadQR" download="vietqr_' . esc_html($account_fields['account_number']['value']) . '.jpg"  href="' . esc_html($qrcode_url) . '">
+				<a id="downloadQR" download="vietqr_' . esc_attr($account_fields['account_number']['value']) . '.jpg"  href="' . esc_url($qrcode_url) . '">
 					<button id="btnDownloadQR">
 					<div style="width: 100%;display: flex;align-items: center;justify-content: flex-start;">	
 					
@@ -689,71 +717,26 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 	//generate 
 	public function get_qrcode_vietqr_img_url($account_fields)
 	{
-
-		$accountNo = $account_fields['account_number']['value'];
-		$accountName = $account_fields['account_name']['value'];
-		$acqId = $account_fields['bank_id']['value'];
+		$accountNo = rawurlencode($account_fields['account_number']['value']);
+		$acqId = rawurlencode($account_fields['bank_id']['value']);
 		$addInfo = $account_fields['memo']['value'];
 		$amount = $account_fields['amount']['value'];
 		$template = "compact";
 
-		// $img_url = "https://img.vietqr.io/{$acqId}/{$accountNo}/{$amount}/{$addInfo}/{$format}.jpg";
-		$img_url = "https://img.vietqr.io/image/{$acqId}-{$accountNo}-{$template}.jpg?amount={$amount}&addInfo={$addInfo}&accountName={$accountName}";
-		$pay_url = "https://api.vietqr.io/{$acqId}/{$accountNo}/{$amount}/{$addInfo}";
+		$img_url = add_query_arg(
+			array_map('rawurlencode', array(
+				'amount'      => $amount,
+				'addInfo'     => $addInfo,
+				'accountName' => $account_fields['account_name']['value'],
+			)),
+			"https://img.vietqr.io/image/{$acqId}-{$accountNo}-{$template}.jpg"
+		);
+		$pay_url = "https://api.vietqr.io/{$acqId}/{$accountNo}/" . rawurlencode($amount) . '/' . rawurlencode($addInfo);
 
 		return array(
 			"img_url" => $img_url,
 			"pay_url" => $pay_url,
 		);
-	}
-
-	// public function get_qrcode_vietqr($account_fields)
-	// {
-	// 	global $wp;
-	// 	$url = self::$URL_QRCODE;
-	// 	$body = array(
-	// 		"accountNo" => $account_fields['account_number']['value'],
-	// 		"accountName" => $account_fields['account_name']['value'],
-	// 		"acqId" => $account_fields['bank_id']['value'],
-	// 		"addInfo" => $account_fields['memo']['value'],
-	// 		"amount" => intval($account_fields['amount']['value']),
-	// 		"format" => "vietqr_net_2"
-	// 	);
-	// 	$args = array(
-	// 		'body'        => json_encode($body),
-	// 		'headers' => array(
-	// 			'x-api-key' => 'we-l0v3-v1et-qr',
-	// 			"x-client-id" => get_site_url(),
-	// 			"content-type" => "application/json",
-	// 			"referer" => home_url(add_query_arg(array($_GET), $wp->request))
-	// 		)
-	// 	);
-	// 	$response = wp_remote_post($url, $args);
-	// 	if (is_wp_error($response)) {
-	// 		return null;
-	// 	}
-	// 	if ($response['response']['code'] == 200 || $response['response']['code'] == 201) {
-	// 		$body     = wp_remote_retrieve_body($response);
-	// 		return $body;
-	// 	}
-	// 	return null;
-	// }
-	public function get_banks_list()
-	{
-		global $wp;
-		$url = self::$URL_BANKS_LIST;
-		$response = wp_remote_get($url, array(
-			'headers' => array(
-				'x-api-key' => 'we-l0v3-v1et-qr',
-				"x-client-id" => get_site_url(),
-				"content-type" => "application/json",
-				"referer" => home_url(add_query_arg(array($_GET), $wp->request))
-			)
-			// $current_url = home_url(add_query_arg(array($_GET), $wp->request));
-
-		));
-		$body     = wp_remote_retrieve_body($response);
-		return $body;
 	}
 
 	public function get_description()
@@ -764,14 +747,14 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 			wp_enqueue_style('vietqr-custome-styles', plugins_url('../assets/css/custom.css', __FILE__));
 			$des .= "<div>";
 			$des .= "<div class ='vietqr-row'>";
-			$banks = $this->banks_list;
+			$banks = self::get_banks();
 			foreach ($banks['data'] as $bank) {
 
-				if (isset($bank['logo']) && $bank['transferSupported'] > 0) {
+				if (!empty($bank['logo']) && !empty($bank['transferSupported'])) {
 					$des .= "<div class=' list-bank'> ";
 					$des .= "   <div class='list-bank-box'>";
-					$des .= '		<img src="' . $bank['logo'] . '">';
-					$des .= '	</div>';
+					$des .= '<img src="' . esc_url($bank['logo']) . '" alt="' . esc_attr($bank['shortName'] ?? '') . '">';
+					$des .= '</div>';
 					$des .= "</div>";
 				}
 			}
@@ -782,7 +765,7 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 	}
 	public function guess_company_name_from_domain($domain)
 	{
-		$domain = strtolower(trim($domain));
+		$domain = strtolower(trim((string) $domain));
 
 		//xóa https
 		$domain = str_replace("http://", "", $domain);

@@ -8,17 +8,15 @@
     var o;
     const r = () => (0, e.decodeEntities)(l()?.description || "");
     const title = () => (0, e.decodeEntities)(l()?.title || "");
-    const banks = l()?.vietqr_banks;
+    const banks = Array.isArray(l()?.vietqr_banks) ? l().vietqr_banks : [];
     const bank_description =
-        banks.map((bank) => {
-            if (bank['logo'] && bank['transferSupported'] > 0) {
-                return (0, t.createElement)('div', { className: 'list-bank' },
+        banks.filter((bank) => bank && bank['logo'] && bank['transferSupported'] > 0).map((bank) =>
+                 (0, t.createElement)('div', { className: 'list-bank', key: bank['bin'] || bank['logo'] },
                     (0, t.createElement)('div', { className: 'list-bank-box' },
                         (0, t.createElement)("img", { src: bank['logo'], alt: bank['shortName'] })
                     ),
                 )
-            }
-        });
+        );
     (0, n.registerPaymentMethod)
         ({
             name: "vietqr",
@@ -26,7 +24,7 @@
                 (0, t.createElement)(title, null),
                 (0, t.createElement)("img", { src: l()?.logo_url, alt: l()?.title })
             ),
-            ariaLabel: (0, a.__)("VietQR payment method", "woocommerce-gateway-vietqr"), canMakePayment: () => !0,
+            ariaLabel: (0, a.__)("VietQR payment method", "vietqr"), canMakePayment: () => !0,
             content: (0, t.createElement)('div', {},
                 (0, t.createElement)(r, null),
                 (0, t.createElement)('div', { className: 'vietqr-row' }, bank_description),
