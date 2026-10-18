@@ -557,6 +557,78 @@
 
 /* Màn hình rộng: QR bên trái, thông tin bên phải */
 
+/* Tự kiểm tra thanh toán (Casso Flow) */
+
+.vietqr .vietqr__status {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 12px;
+}
+
+.vietqr .vietqr__status-text {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex: 1 1 220px;
+	margin: 0;
+	color: var(--vietqr-text-muted);
+	font-size: 14px;
+}
+
+.vietqr .vietqr__spinner {
+	flex: none;
+	width: 14px;
+	height: 14px;
+	border: 2px solid var(--vietqr-border);
+	border-top-color: var(--vietqr-accent);
+	border-radius: 50%;
+	animation: vietqr-spin 0.9s linear infinite;
+}
+
+.vietqr.is-stopped .vietqr__spinner {
+	animation: none;
+	border-top-color: var(--vietqr-border);
+}
+
+@keyframes vietqr-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.vietqr .vietqr__button--secondary {
+	background: transparent;
+	color: var(--vietqr-accent);
+}
+
+.vietqr .vietqr__button--secondary:hover {
+	background: var(--vietqr-surface-alt);
+	color: var(--vietqr-accent);
+}
+
+/* Đã nhận thanh toán */
+
+.vietqr.vietqr--paid .vietqr__paid {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 24px var(--vietqr-gap);
+	background: var(--vietqr-success-bg);
+	color: var(--vietqr-success-text);
+	text-align: center;
+}
+
+.vietqr.vietqr--paid .vietqr__paid-icon {
+	color: var(--vietqr-success);
+}
+
+.vietqr.vietqr--paid .vietqr__hint {
+	color: var(--vietqr-text);
+}
+
 @container vietqr (min-width: 680px) {
 	.vietqr .vietqr__body {
 		grid-template-columns: 260px minmax(0, 1fr);
@@ -581,6 +653,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+	.vietqr .vietqr__spinner {
+		animation-duration: 3s;
+	}
+
 	.vietqr *,
 	.vietqr-banks * {
 		transition: none;

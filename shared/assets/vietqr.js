@@ -1,5 +1,6 @@
 /**
- * VietQR: nút mở app ngân hàng (deeplink), sao chép thông tin chuyển khoản, lưu ảnh QR.
+ * VietQR: nút mở app ngân hàng (deeplink), sao chép thông tin chuyển khoản, lưu ảnh QR,
+ * tự kiểm tra thanh toán (khi khối có data-vietqr-status-url, vd. Casso Flow).
  *
  * Không tạo biến toàn cục, không phụ thuộc jQuery. Sự kiện chỉ gắn trong từng khối [data-vietqr],
  * bản dịch đọc từ thuộc tính data-vietqr-* của khối đó.
@@ -197,6 +198,96 @@
 		host.removeChild( probe );
 	}
 
+	// Hỏi trạng thái đơn hàng định kỳ, tải lại trang khi đã nhận tiền (trang sẽ hiện "Đã nhận thanh toán").
+	// Tạm dừng khi tab bị ẩn, dừng hẳn sau 15 phút để không gọi server mãi.
+	var POLL_EVERY = 5000;
+	var POLL_FOR = 15 * 60 * 1000;
+	var NOT_FOUND_AFTER = 60 * 1000;
+
+	function watchPayment( root ) {
+		var statusUrl = root.getAttribute( 'data-vietqr-status-url' );
+		if ( ! statusUrl || ! window.fetch ) {
+			return;
+		}
+		var text = root.querySelector( '[data-vietqr-status-text]' );
+		var checkButton = root.querySelector( '[data-vietqr-check]' );
+		var started = Date.now();
+		var checkedAt = 0;
+		var timer = null;
+		var busy = false;
+
+		function setText( attribute ) {
+			var message = root.getAttribute( attribute );
+			if ( text && message ) {
+				text.textContent = message;
+			}
+		}
+
+		function schedule( delay ) {
+			clearTimeout( timer );
+			timer = setTimeout( poll, delay );
+		}
+
+		function poll() {
+			if ( Date.now() - started > POLL_FOR ) {
+				root.classList.add( 'is-stopped' );
+				setText( 'data-vietqr-stopped' );
+				return;
+			}
+			if ( document.hidden || busy ) {
+				schedule( POLL_EVERY );
+				return;
+			}
+			busy = true;
+			fetch( statusUrl, { credentials: 'same-origin', cache: 'no-store' } )
+				.then( function ( response ) {
+					return response.ok ? response.json() : null;
+				} )
+				.then( function ( data ) {
+					if ( data && data.paid ) {
+						window.location.reload();
+						return;
+					}
+					if ( checkedAt && Date.now() - checkedAt > NOT_FOUND_AFTER ) {
+						checkedAt = 0;
+						setText( 'data-vietqr-not-found' );
+					}
+				} )
+				.catch( function () {} )
+				.then( function () {
+					busy = false;
+					schedule( POLL_EVERY );
+				} );
+		}
+
+		// "Tôi đã chuyển khoản": yêu cầu server lấy giao dịch mới từ ngân hàng ngay, rồi kiểm tra lại.
+		if ( checkButton ) {
+			checkButton.addEventListener( 'click', function () {
+				var checkUrl = root.getAttribute( 'data-vietqr-check-url' );
+				checkButton.disabled = true;
+				checkedAt = Date.now();
+				started = Date.now();
+				root.classList.remove( 'is-stopped' );
+				setText( 'data-vietqr-checking' );
+				( checkUrl ? fetch( checkUrl, { method: 'POST', credentials: 'same-origin' } ) : Promise.resolve() )
+					.catch( function () {} )
+					.then( function () {
+						schedule( 1500 );
+						setTimeout( function () {
+							checkButton.disabled = false;
+						}, 20000 );
+					} );
+			} );
+		}
+
+		document.addEventListener( 'visibilitychange', function () {
+			if ( ! document.hidden && ! root.classList.contains( 'is-stopped' ) ) {
+				schedule( 0 );
+			}
+		} );
+		schedule( POLL_EVERY );
+	}
+
 	function init( root ) {
 		if ( root.getAttribute( 'data-vietqr-ready' ) ) {
 			return;
@@ -204,6 +295,7 @@
 		root.setAttribute( 'data-vietqr-ready', '1' );
 		applyThemeButtonColors( root );
 		showApps( root );
+		watchPayment( root );
 
 		var saveButton = root.querySelector( '[data-vietqr-save]' );
 		var saveState = saveButton ? prefetchQr( saveButton ) : null;

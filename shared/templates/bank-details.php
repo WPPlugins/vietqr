@@ -2,7 +2,8 @@
 /**
  * Khối thanh toán VietQR trên trang cảm ơn và trang xem đơn hàng.
  *
- * Theme có thể ghi đè bằng cách copy file này vào yourtheme/vietqr/bank-details.php.
+ * Theme có thể ghi đè bằng cách copy file này vào yourtheme/vietqr/bank-details.php
+ * (Casso Flow: yourtheme/casso/bank-details.php).
  * Mọi class đều có tiền tố "vietqr", hành vi JS gắn qua thuộc tính data-vietqr-*.
  *
  * @var WC_Order $order
@@ -11,6 +12,8 @@
  * @var string   $qrcode_png     Ảnh QR (PNG, goal=download) cho nút lưu ảnh.
  * @var string   $context        thankyou | view_order.
  * @var array    $deeplink_apps  array('android' => [...], 'ios' => [...]), mỗi app: id, name, logo, autofill, href.
+ * @var string   $status         pending | paid.
+ * @var array    $status_check   null, hoặc array('status_url' => ..., 'check_url' => ...): trang tự kiểm tra thanh toán.
  */
 
 defined('ABSPATH') || exit;
@@ -18,6 +21,26 @@ defined('ABSPATH') || exit;
 $vietqr_memo     = $account_fields['memo']['value'];
 $vietqr_title_id = wp_unique_id('vietqr-title-');
 $vietqr_amount   = wc_price($order->get_total(), array('currency' => $order->get_currency()));
+$status          = isset($status) ? $status : 'pending';
+$status_check    = isset($status_check) ? $status_check : null;
+
+if ('paid' === $status) :
+	?>
+	<section class="vietqr vietqr--paid" aria-labelledby="<?php echo esc_attr($vietqr_title_id); ?>">
+		<div class="vietqr__paid">
+			<svg class="vietqr__paid-icon" viewBox="0 0 24 24" width="48" height="48" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="m7 12.5 3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+			<h2 class="vietqr__title" id="<?php echo esc_attr($vietqr_title_id); ?>"><?php esc_html_e('Payment received', 'vietqr'); ?></h2>
+			<p class="vietqr__hint">
+				<?php
+				/* translators: %s: số tiền */
+				printf(esc_html__('We have received your transfer of %s. Thank you!', 'vietqr'), wp_kses_post($vietqr_amount));
+				?>
+			</p>
+		</div>
+	</section>
+	<?php
+	return;
+endif;
 
 $vietqr_copy_button = function ($value, $label) {
 	return sprintf(
@@ -48,6 +71,15 @@ $vietqr_rows = array(
 ?>
 <section class="vietqr" data-vietqr
 	data-vietqr-copied="<?php esc_attr_e('Copied', 'vietqr'); ?>"
+	<?php if ($status_check) : ?>
+	data-vietqr-status-url="<?php echo esc_url($status_check['status_url']); ?>"
+	<?php if (!empty($status_check['check_url'])) : ?>
+	data-vietqr-check-url="<?php echo esc_url($status_check['check_url']); ?>"
+	<?php endif; ?>
+	data-vietqr-checking="<?php esc_attr_e('Checking for your transfer…', 'vietqr'); ?>"
+	data-vietqr-not-found="<?php esc_attr_e('Your transfer has not arrived yet. It can take a few minutes, this page keeps checking.', 'vietqr'); ?>"
+	data-vietqr-stopped="<?php esc_attr_e('Still waiting for your transfer. Reload this page to check again.', 'vietqr'); ?>"
+	<?php endif; ?>
 	aria-labelledby="<?php echo esc_attr($vietqr_title_id); ?>">
 
 	<header class="vietqr__header">
@@ -79,6 +111,17 @@ $vietqr_rows = array(
 				printf(wp_kses(__('Please transfer the correct content <b>%s</b> for we can confirm the payment', 'vietqr'), array('b' => array())), esc_html($vietqr_memo));
 				?>
 			</p>
+			<?php if ($status_check) : ?>
+				<div class="vietqr__status">
+					<p class="vietqr__status-text" role="status" aria-live="polite">
+						<span class="vietqr__spinner" aria-hidden="true"></span>
+						<span data-vietqr-status-text><?php esc_html_e('Waiting for your transfer. This page updates automatically once the payment is received.', 'vietqr'); ?></span>
+					</p>
+					<?php if (!empty($status_check['check_url'])) : ?>
+						<button type="button" class="vietqr__button vietqr__button--secondary" data-vietqr-check><?php esc_html_e('I have transferred', 'vietqr'); ?></button>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
 		</div>
 
 		<?php if (!empty($deeplink_apps)) : ?>

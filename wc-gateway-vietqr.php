@@ -8,7 +8,7 @@
  * Author URI: https://casso.vn
  * Text Domain: vietqr
  * Domain Path: /languages
- * Version: 4.0.4
+ * Version: 4.0.5
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Tested up to: 7.1
@@ -21,7 +21,7 @@
 
 
 defined('ABSPATH') or exit;
-define( 'WC_GATEWAY_VIETQR_VERSION', '4.0.4' ); // phải trùng Version ở header, CI kiểm tra khi deploy
+define( 'WC_GATEWAY_VIETQR_VERSION', '4.0.5' ); // phải trùng Version ở header, CI kiểm tra khi deploy
 define( 'WC_GATEWAY_VIETQR_URL', untrailingslashit( plugins_url( basename( plugin_dir_path( __FILE__ ) ), basename( __FILE__ ) ) ) );
 define( 'WC_GATEWAY_VIETQR_PATH', untrailingslashit( plugin_dir_path( __FILE__ ) ) );
 
@@ -35,7 +35,16 @@ function vietqr_gateway_init()
         add_action('admin_notices', 'vietqr_woocommerce_missing_notice');
         return;
     }
+    // Giao diện thanh toán dùng chung với Casso Flow (mã nguồn gốc: shared/vietqr-ui/ trong repo)
+    require_once __DIR__ . '/shared/class-payment-box.php';
+    \VietQR\Shared\Payment_Box::init(array(
+        'url'           => plugins_url('shared/', __FILE__),
+        'version'       => WC_GATEWAY_VIETQR_VERSION,
+        'handle'        => 'vietqr',
+        'template_path' => 'vietqr/',
+    ));
     require_once __DIR__ . '/classes/class-wc-gateway-vietqr.php';
+    add_action('admin_init', array('WC_Gateway_VietQR', 'cleanup_legacy_banks_cache'));
 }
 
 function vietqr_woocommerce_missing_notice()
