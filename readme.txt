@@ -1,10 +1,10 @@
 === VietQR ===
-Contributors: thichvivu, huuhao1999, diepmagik
+Contributors: diepmagik, locbt, hungndcasso
 Tags: vietqr, woocommerce, payment gateway, cong thanh toan, deeplink
 Requires at least: 6.2
 Tested up to: 7.1
-Stable tag: 4.0.5
-Version: 4.0.5
+Stable tag: 4.0.6
+Version: 4.0.6
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -145,6 +145,10 @@ Trên điện thoại, trang thanh toán hiển thị các app ngân hàng hỗ 
 7. Toàn bộ email đơn hàng gửi cho khách
 
 == Changelog ==
+
+= 4.0.6 =
+* Cập nhật danh sách người đóng góp
+* Dọn cảnh báo của Plugin Check
 
 = 4.0.5 =
 * Giao diện thanh toán (mã QR, nút mở app ngân hàng, email) dùng chung mã nguồn với plugin Casso Flow, giao diện không đổi

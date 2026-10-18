@@ -8,7 +8,7 @@
  * Author URI: https://casso.vn
  * Text Domain: vietqr
  * Domain Path: /languages
- * Version: 4.0.5
+ * Version: 4.0.6
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Tested up to: 7.1
@@ -21,7 +21,7 @@
 
 
 defined('ABSPATH') or exit;
-define( 'WC_GATEWAY_VIETQR_VERSION', '4.0.5' ); // phải trùng Version ở header, CI kiểm tra khi deploy
+define( 'WC_GATEWAY_VIETQR_VERSION', '4.0.6' ); // phải trùng Version ở header, CI kiểm tra khi deploy
 define( 'WC_GATEWAY_VIETQR_URL', untrailingslashit( plugins_url( basename( plugin_dir_path( __FILE__ ) ), basename( __FILE__ ) ) ) );
 define( 'WC_GATEWAY_VIETQR_PATH', untrailingslashit( plugin_dir_path( __FILE__ ) ) );
 
@@ -109,6 +109,6 @@ function vietqr_add_settings_link( $links ) {
 }
 function vietqr_load_plugin_textdomain()
 {
-    load_plugin_textdomain('vietqr', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' ); 
+    load_plugin_textdomain('vietqr', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );  // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- nạp bản dịch đóng gói sẵn trong languages/
 
 }

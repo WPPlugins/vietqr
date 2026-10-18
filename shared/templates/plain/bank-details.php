@@ -11,6 +11,8 @@
 
 defined('ABSPATH') || exit;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals -- template chạy trong wc_get_template() nên biến là biến cục bộ; hook vietqr_* dùng chung giữa các plugin
+
 $vietqr_amount = html_entity_decode(wp_strip_all_tags(wc_price($order->get_total(), array('currency' => $order->get_currency()))), ENT_QUOTES, 'UTF-8');
 
 $vietqr_lines = array(

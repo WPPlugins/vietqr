@@ -13,6 +13,8 @@
 
 defined('ABSPATH') || exit;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals -- template chạy trong wc_get_template() nên biến là biến cục bộ; hook vietqr_* dùng chung giữa các plugin
+
 $vietqr_memo = $account_fields['memo']['value'];
 // Nút theo màu cơ bản của email WooCommerce (WooCommerce > Cài đặt > Email).
 $vietqr_button_bg   = sanitize_hex_color(get_option('woocommerce_email_base_color')) ?: '#3858e9';
