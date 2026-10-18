@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: VietQR 4.0.0\n"
+"Project-Id-Version: VietQR 4.0.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vietqr\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-17T20:02:34+00:00\n"
+"POT-Creation-Date: 2026-10-18T05:21:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vietqr\n"
@@ -47,117 +47,118 @@ msgstr ""
 msgid "Take payments by scanning QR code with Vietnamese banking App. Supported by most major banks in Vietnam"
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:191
+#: classes/class-wc-gateway-vietqr.php:50
+#: classes/class-wc-gateway-vietqr.php:205
+msgid "Bank transfer"
+msgstr ""
+
+#: classes/class-wc-gateway-vietqr.php:196
 msgid "Enable/Disable"
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:193
+#: classes/class-wc-gateway-vietqr.php:198
 msgid "Enable bank transfer"
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:197
+#: classes/class-wc-gateway-vietqr.php:202
 msgid "Title"
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:199
+#: classes/class-wc-gateway-vietqr.php:204
 msgid "This controls the title which the user sees during checkout."
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:200
-msgid "Scan the bank transfer code"
-msgstr ""
-
-#: classes/class-wc-gateway-vietqr.php:204
+#: classes/class-wc-gateway-vietqr.php:209
 msgid "Description"
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:206
+#: classes/class-wc-gateway-vietqr.php:211
 msgid "Payment method description that the customer will see on your checkout."
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:207
+#: classes/class-wc-gateway-vietqr.php:212
 msgid "Transfer payments using the banking App to scan the code. Supported by almost Vietnamese banking apps"
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:211
+#: classes/class-wc-gateway-vietqr.php:216
 msgid "Instructions"
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:213
+#: classes/class-wc-gateway-vietqr.php:218
 msgid "Instructions that will be added to the thank you page and emails."
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:221
+#: classes/class-wc-gateway-vietqr.php:226
 msgid "Bank app buttons"
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:223
+#: classes/class-wc-gateway-vietqr.php:228
 msgid "Show \"Open banking app\" buttons on mobile (VietQR deeplink)"
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:224
+#: classes/class-wc-gateway-vietqr.php:229
 msgid "Customers on a phone can open their banking app with the account, amount and transfer memo already filled in."
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:229
+#: classes/class-wc-gateway-vietqr.php:234
 msgid "Prefix"
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:231
+#: classes/class-wc-gateway-vietqr.php:236
 msgid "Prefix used to combine with order code to create money transfer content, Set rules: no spaces, no more than 15 characters and no special characters. Violations will be deleted"
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:268
+#: classes/class-wc-gateway-vietqr.php:273
 msgid "Bank name"
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:291
-#: classes/class-wc-gateway-vietqr.php:548
+#: classes/class-wc-gateway-vietqr.php:296
+#: classes/class-wc-gateway-vietqr.php:553
 #: templates/bank-details.php:43
 #: templates/emails/bank-details.php:22
 #: templates/plain/bank-details.php:23
 msgid "Account name"
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:299
-#: classes/class-wc-gateway-vietqr.php:544
+#: classes/class-wc-gateway-vietqr.php:304
+#: classes/class-wc-gateway-vietqr.php:549
 #: templates/bank-details.php:44
 #: templates/emails/bank-details.php:23
 #: templates/plain/bank-details.php:24
 msgid "Account number"
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:536
+#: classes/class-wc-gateway-vietqr.php:541
 #: templates/bank-details.php:42
 #: templates/emails/bank-details.php:21
 #: templates/plain/bank-details.php:25
 msgid "Bank"
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:540
+#: classes/class-wc-gateway-vietqr.php:545
 msgid "Bank Id"
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:552
+#: classes/class-wc-gateway-vietqr.php:557
 #: templates/bank-details.php:45
 #: templates/emails/bank-details.php:24
 #: templates/plain/bank-details.php:26
 msgid "Amount"
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:557
+#: classes/class-wc-gateway-vietqr.php:562
 #: templates/bank-details.php:46
 #: templates/emails/bank-details.php:25
 #: templates/plain/bank-details.php:27
 msgid "Memo"
 msgstr ""
 
-#: classes/class-wc-gateway-vietqr.php:576
+#: classes/class-wc-gateway-vietqr.php:581
 msgid "Awaiting payment"
 msgstr ""
 
 #. translators: %d: số ngân hàng và ví điện tử còn lại
-#: classes/class-wc-gateway-vietqr.php:673
+#: classes/class-wc-gateway-vietqr.php:678
 #, php-format
 msgid "+%d other bank & e-wallet"
 msgid_plural "+%d other banks & e-wallets"
@@ -256,4 +257,8 @@ msgstr ""
 
 #: wc-gateway-vietqr.php:96
 msgid "Settings"
+msgstr ""
+
+#: src/blocks/index.js:66
+msgid "VietQR payment method"
 msgstr ""

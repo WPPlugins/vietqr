@@ -45,6 +45,13 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 		$this->init_form_fields();
 		$this->init_settings();
 
+		// Shop chưa tự đặt tên (đang dùng tên mặc định cũ hoặc mới): bỏ tên đã lưu để WooCommerce dùng tên mặc định,
+		// dịch theo ngôn ngữ ở mỗi request. Tên mặc định đồng nhất giữa VietQR, Casso Flow, payOS.
+		if (in_array($this->get_option('title'), array('Scan the bank transfer code', 'Chuyển khoản ngân hàng (Quét mã QR)', 'Bank transfer', 'Chuyển khoản ngân hàng'), true)) {
+			unset($this->settings['title']);
+			update_option($this->get_option_key(), $this->settings, 'yes');
+		}
+
 		// Define user set variables.
 		$this->title        = $this->get_option('title');
 		$this->description  = $this->get_option('description');
@@ -197,7 +204,7 @@ class WC_Gateway_VietQR extends WC_Payment_Gateway
 				'title'       => __('Title', 'vietqr'),
 				'type'        => 'text',
 				'description' => __('This controls the title which the user sees during checkout.', 'vietqr'),
-				'default'     => __('Scan the bank transfer code', 'vietqr'),
+				'default'     => __('Bank transfer', 'vietqr'),
 				'desc_tip'    => true,
 			),
 			'description'     => array(

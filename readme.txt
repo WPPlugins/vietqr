@@ -3,8 +3,8 @@ Contributors: thichvivu, huuhao1999, diepmagik
 Tags: vietqr, deeplink, qr code, bank transfer, woocommerce
 Requires at least: 6.2
 Tested up to: 7.1
-Stable tag: 4.0.3
-Version: 4.0.3
+Stable tag: 4.0.4
+Version: 4.0.4
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -145,6 +145,10 @@ Trên điện thoại, trang thanh toán hiển thị các app ngân hàng hỗ 
 7. Toàn bộ email đơn hàng gửi cho khách
 
 == Changelog ==
+
+= 4.0.4 =
+* Tên mặc định mới "Chuyển khoản ngân hàng", đồng nhất với Casso Flow và payOS. Cửa hàng đang dùng tên mặc định cũ được tự cập nhật, tên tự đặt giữ nguyên
+* Kèm mã nguồn JavaScript của Checkout Block (thư mục src/)
 
 = 4.0.3 =
 * Sửa bảng so sánh bị vỡ trên trang plugin (WordPress.org không hỗ trợ bảng)
