@@ -8,20 +8,19 @@
  * Author URI: https://casso.vn
  * Text Domain: vietqr
  * Domain Path: /languages
- * Version: 4.0.6
+ * Version: 4.0.7
  * Requires at least: 6.2
  * Requires PHP: 7.4
- * Tested up to: 7.1
  * Requires Plugins: woocommerce
  * WC requires at least: 8.0
- * WC tested up to: 11.2
+ * WC tested up to: 11.4
  * License: GPLv3
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  */
 
 
 defined('ABSPATH') or exit;
-define( 'WC_GATEWAY_VIETQR_VERSION', '4.0.6' ); // phải trùng Version ở header, CI kiểm tra khi deploy
+define( 'WC_GATEWAY_VIETQR_VERSION', '4.0.7' ); // phải trùng Version ở header, CI kiểm tra khi deploy
 define( 'WC_GATEWAY_VIETQR_URL', untrailingslashit( plugins_url( basename( plugin_dir_path( __FILE__ ) ), basename( __FILE__ ) ) ) );
 define( 'WC_GATEWAY_VIETQR_PATH', untrailingslashit( plugin_dir_path( __FILE__ ) ) );
 

@@ -2,9 +2,9 @@
 Contributors: diepmagik, locbt, hungndcasso
 Tags: vietqr, woocommerce, payment gateway, cong thanh toan, deeplink
 Requires at least: 6.2
-Tested up to: 7.1
-Stable tag: 4.0.6
-Version: 4.0.6
+Tested up to: 7.2
+Stable tag: 4.0.7
+Version: 4.0.7
 Requires PHP: 7.4
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -145,6 +145,9 @@ Trên điện thoại, trang thanh toán hiển thị các app ngân hàng hỗ 
 7. Toàn bộ email đơn hàng gửi cho khách
 
 == Changelog ==
+
+= 4.0.7 =
+* Kiểm tra tương thích WordPress 7.2 và WooCommerce 11.4
 
 = 4.0.6 =
 * Cập nhật danh sách người đóng góp
